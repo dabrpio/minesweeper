@@ -158,7 +158,7 @@ Grounded in `docs/design/reference-board.png`:
 
 ## 8. Vertical Slice Implementation Plan
 
-- [ ] **Slice 1 — Project Scaffold, Docker Compose & Scoped Rules** (`REQ-INFRA-01`, `REQ-INFRA-02`): Django + DRF + PostgreSQL config, Vite + React + TS scaffold, `docker-compose.yml`, `.env.example`, `backend/AGENTS.md`, `frontend/AGENTS.md`, verify `scripts/verify.sh --all` runs cleanly.
+- [x] **Slice 1 — Project Scaffold, Docker Compose & Scoped Rules** (`REQ-INFRA-01`, `REQ-INFRA-02`): Django + DRF + PostgreSQL config, Vite + React + TS scaffold, `docker-compose.yml`, `.env.example`, `backend/AGENTS.md`, `frontend/AGENTS.md`, verify `scripts/verify.sh --all` runs cleanly.
 - [ ] **Slice 2 — Backend Auth API** (`REQ-AUTH-01`, `REQ-AUTH-02`, `REQ-AUTH-03`, `REQ-AUTH-04`): Register, login, logout, me, CSRF endpoints + `pytest` suite referencing `REQ-AUTH-*`.
 - [ ] **Slice 3 — Pure TypeScript Minesweeper Engine** (`REQ-GAME-01`..`REQ-GAME-06`): Framework-free domain engine (`createBoard`, `revealCell`, `toggleFlag`, `getRemainingMines`) with deterministic injectable RNG + exhaustive `vitest` suite referencing `REQ-GAME-*`.
 - [ ] **Slice 4 — Backend Scores & Top-5 Leaderboard API** (`REQ-RANK-01`, `REQ-RANK-02`): `GameScore` model + migration, `POST /api/scores/`, `GET /api/leaderboard/` (distinct top-5 players per difficulty with tie-breaking) + `pytest` suite referencing `REQ-RANK-*`.

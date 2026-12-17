@@ -1,0 +1,80 @@
+/* Minesweeper Design Tokens — grounded in docs/design/reference-board.png */
+
+:root {
+  /* Core board palette */
+  --color-header-bg: #4a752c;
+  --color-header-text: #ffffff;
+  --color-header-button-bg: #3f6425;
+  --color-header-button-hover: #35541f;
+
+  --color-tile-hidden-light: #aad751;
+  --color-tile-hidden-dark: #a2d149;
+  --color-tile-hidden-hover: #b9e166;
+
+  --color-tile-revealed-light: #e5c29f;
+  --color-tile-revealed-dark: #d7b899;
+  --color-tile-contour: #87af3a;
+
+  --color-flag: #e63926;
+  --color-mine-bg: #db3236;
+  --color-mine-dot: #1f2937;
+  --color-wrong-flag: #b91c1c;
+
+  /* Classic number colors */
+  --color-num-1: #1976d2;
+  --color-num-2: #388e3c;
+  --color-num-3: #d32f2f;
+  --color-num-4: #7b1fa2;
+  --color-num-5: #ff8f00;
+  --color-num-6: #00838f;
+  --color-num-7: #424242;
+  --color-num-8: #616161;
+
+  /* App surfaces & typography */
+  --color-page-bg: #f4f7f0;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f7f9f4;
+  --color-border: #d4dfc8;
+  --color-text-primary: #1f291c;
+  --color-text-secondary: #53624d;
+  --color-danger: #c62828;
+  --color-danger-bg: #fdecec;
+  --color-success: #2e7d32;
+  --color-success-bg: #ebf7ec;
+  --color-accent: #4a752c;
+  --color-accent-hover: #3c6023;
+  --color-gold: #d97706;
+
+  /* Spacing & radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 8px 28px rgba(31, 41, 28, 0.1);
+  --shadow-sm: 0 2px 6px rgba(31, 41, 28, 0.08);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SFMono-Regular', Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background-color: var(--color-page-bg);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}

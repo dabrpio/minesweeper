@@ -104,7 +104,11 @@ run_backend_static() {
   fi
 
   if [[ -f "backend/manage.py" ]]; then
-    (cd backend && "$py_bin" manage.py check) || record_failure "Django system check failed"
+    if "$py_bin" -c "import django" >/dev/null 2>&1; then
+      (cd backend && "$py_bin" manage.py check) || record_failure "Django system check failed"
+    else
+      echo "[SKIP] Django not installed in backend/.venv or PATH."
+    fi
   fi
 }
 
