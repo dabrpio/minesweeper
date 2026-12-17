@@ -1,5 +1,6 @@
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
+from django.db import IntegrityError
 from django.utils.decorators import method_decorator
 from django.views.decorators.csrf import ensure_csrf_cookie
 from rest_framework import permissions, status
@@ -26,10 +27,16 @@ class RegisterView(APIView):
         if not serializer.is_valid():
             return Response({"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
 
-        user = User.objects.create_user(
-            username=serializer.validated_data["username"],
-            password=serializer.validated_data["password"],
-        )
+        try:
+            user = User.objects.create_user(
+                username=serializer.validated_data["username"],
+                password=serializer.validated_data["password"],
+            )
+        except IntegrityError:
+            return Response(
+                {"errors": {"username": ["This username is already taken."]}},
+                status=status.HTTP_400_BAD_REQUEST,
+            )
         login(request, user)
         return Response(serialize_user(user), status=status.HTTP_201_CREATED)
 

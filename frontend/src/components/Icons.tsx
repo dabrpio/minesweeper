@@ -10,8 +10,8 @@ export function FlagIcon({ className }: IconProps) {
       aria-hidden="true"
       className={className}
     >
-      <path d="M6 3v18" stroke="#d93025" strokeWidth="2.4" strokeLinecap="round" />
-      <path d="M6.8 3.5L19.5 8.5L6.8 13.8V3.5Z" fill="#ea4335" />
+      <path d="M6 3v18" stroke="var(--color-flag)" strokeWidth="2.4" strokeLinecap="round" />
+      <path d="M6.8 3.5L19.5 8.5L6.8 13.8V3.5Z" fill="var(--color-flag)" />
     </svg>
   );
 }

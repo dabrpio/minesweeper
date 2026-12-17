@@ -13,6 +13,7 @@ def test_req_auth_01_register_creates_user_with_hashed_password_and_session():
     )
 
     assert response.status_code == 201
+    assert response.cookies["sessionid"]["httponly"]
     data = response.json()
     assert data["username"] == "alice_01"
     assert "id" in data
@@ -111,3 +112,30 @@ def test_req_auth_03_me_csrf_and_logout_lifecycle():
 
     after_logout = client.get("/api/auth/me/")
     assert after_logout.status_code == 401
+
+
+@pytest.mark.django_db
+def test_req_auth_03_csrf_enforced_on_authenticated_mutations():
+    User.objects.create_user(username="eve", password="validpassword123")
+    client = APIClient(enforce_csrf_checks=True)
+
+    csrf_res = client.get("/api/auth/csrf/")
+    csrf_token = csrf_res.cookies["csrftoken"].value
+
+    # Login with valid CSRF token
+    login_res = client.post(
+        "/api/auth/login/",
+        {"username": "eve", "password": "validpassword123"},
+        format="json",
+        HTTP_X_CSRFTOKEN=csrf_token,
+    )
+    assert login_res.status_code == 200
+
+    # Authenticated POST without CSRF header must be rejected with 403
+    no_csrf = client.post("/api/auth/logout/")
+    assert no_csrf.status_code == 403
+
+    # Authenticated POST with valid CSRF header succeeds
+    new_csrf = client.cookies["csrftoken"].value
+    ok_logout = client.post("/api/auth/logout/", HTTP_X_CSRFTOKEN=new_csrf)
+    assert ok_logout.status_code == 200

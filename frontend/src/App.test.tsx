@@ -143,4 +143,33 @@ describe('Minesweeper App UI', () => {
       randomSpy.mockRestore();
     }
   });
+
+  it('REQ-GAME-06: timer increments during play and resets to 000 when clicking New Game', async () => {
+    vi.mocked(authApi.getMe).mockResolvedValue({ id: 2, username: 'piotr' });
+    let fakeNow = 1000;
+    const perfSpy = vi.spyOn(performance, 'now').mockImplementation(() => fakeNow);
+    const randomSpy = vi.spyOn(Math, 'random').mockReturnValue(0);
+
+    try {
+      renderApp();
+      await screen.findByText('alice');
+      expect(screen.getByTestId('timer-display')).toHaveTextContent('000');
+
+      // First click starts playing state at t = 1000ms
+      fireEvent.click(screen.getByRole('button', { name: /row 1, column 1,/i }));
+      fakeNow = 4200; // +3.2s elapsed
+
+      await waitFor(() => {
+        expect(screen.getByTestId('timer-display')).toHaveTextContent('003');
+      });
+
+      // Clicking New Game resets timer and board to idle / 000
+      fireEvent.click(screen.getByRole('button', { name: /new game/i }));
+      expect(screen.getByTestId('timer-display')).toHaveTextContent('000');
+      expect(screen.getByRole('button', { name: /row 1, column 1, hidden/i })).toBeInTheDocument();
+    } finally {
+      perfSpy.mockRestore();
+      randomSpy.mockRestore();
+    }
+  });
 });

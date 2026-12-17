@@ -16,7 +16,10 @@ export function AuthForm() {
   const registerMutation = useRegister();
 
   const activeMutation = mode === 'login' ? loginMutation : registerMutation;
-  const error = activeMutation.error instanceof ApiError ? activeMutation.error : null;
+  const apiError = activeMutation.error instanceof ApiError ? activeMutation.error : null;
+  const errorMessage =
+    apiError?.message ??
+    (activeMutation.error ? 'Unable to reach the server. Please try again.' : null);
 
   function switchMode(nextMode: AuthMode) {
     setMode(nextMode);
@@ -67,9 +70,9 @@ export function AuthForm() {
         </div>
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          {error && (
+          {errorMessage && (
             <div className={styles.errorBanner} role="alert">
-              {error.message}
+              {errorMessage}
             </div>
           )}
 
@@ -90,8 +93,8 @@ export function AuthForm() {
               className={styles.input}
               placeholder="e.g. minesweeper_pro"
             />
-            {error?.fieldErrors.username && (
-              <p className={styles.fieldError}>{error.fieldErrors.username[0]}</p>
+            {apiError?.fieldErrors.username && (
+              <p className={styles.fieldError}>{apiError.fieldErrors.username[0]}</p>
             )}
           </div>
 
@@ -111,8 +114,8 @@ export function AuthForm() {
               className={styles.input}
               placeholder={mode === 'register' ? 'At least 8 characters' : 'Enter your password'}
             />
-            {error?.fieldErrors.password && (
-              <p className={styles.fieldError}>{error.fieldErrors.password[0]}</p>
+            {apiError?.fieldErrors.password && (
+              <p className={styles.fieldError}>{apiError.fieldErrors.password[0]}</p>
             )}
           </div>
 
