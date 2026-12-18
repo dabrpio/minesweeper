@@ -1,7 +1,7 @@
 # Minesweeper AI Workflow Setup, Spec-Plan & MVP Implementation
 
-- **Exported at**: 2026-12-17 23:50 UTC
-- **Source entries parsed**: 385
+- **Exported at**: 2026-12-18 00:01 UTC
+- **Source entries parsed**: 406
 - **Sanitization**: Automated secret/token redaction applied
 
 ---
@@ -723,4 +723,64 @@ I'm fixing all 5 right now and re-running `scripts/verify.sh --all`, then I'll s
 ### Assistant
 
 All 5 Layer 4 hardening fixes passed (`scripts/verify.sh --all`: **8/8 backend `pytest`**, **11/11 frontend `vitest`**, Ruff, Django check, ESLint, `tsc`, and `vite build` all green). I'll save & commit the signed verification report ([001-minesweeper-mvp-review.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-review.md)), PR body, and exported session transcript now.
+
+
+### Assistant
+
+All 6 vertical slices of **Minesweeper MVP** are built, verified across Layers 1, 2, and 4 (**18/18 `REQ-*` PASS**, 8/8 backend `pytest`, 11/11 frontend `vitest`, 0 forbidden UI libraries, Ruff/ESLint/`tsc`/`vite build` clean), hardened based on the independent Spec Reviewer's 5 observations, and committed on `feat/minesweeper-mvp`. See [walkthrough.md](file:///home/piotr/.gemini/antigravity/brain/fd088c2e-0505-4644-9c07-2d51245931f2/walkthrough.md) and [001-minesweeper-mvp-review.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-review.md) for the full audit trail.
+
+**Ready for your final check:**
+1. **Try it live right now:** Both dev servers are already running — open **http://localhost:5173** in your browser to register, play `5×5` / `10×10` / `15×15`, test right-click flags, and watch the Top-5 leaderboard refresh on win (or run `docker compose up --build` in your WSL terminal to test the full PostgreSQL 16 + Nginx container stack — just let me know if you want me to stop the local dev servers first so ports `5173`/`8000` are free!).
+2. **Open PR #2 (`/open-pr`):** The PR body is ready at [001-minesweeper-mvp-pr.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-pr.md), and this session transcript is exported to [2026-12-18-minesweeper-workflow-and-mvp.md](file:///home/piotr/repos/minesweeper/docs/sessions/2026-12-18-minesweeper-workflow-and-mvp.md).
+
+Say the word if you'd like me to stop the local dev servers (for `docker compose up --build`), push `feat/minesweeper-mvp`, and open PR #2 via `gh`!
+
+
+### User
+
+when I open http://127.0.0.1:5173/ and try to create an account: Request failed (500)
+
+
+### Assistant
+
+Good catch — let me check the live Django and Vite server logs right now to see the exact `500` traceback.
+
+
+### Assistant
+
+Found it immediately in the Vite log — it's not an app bug:
+
+```text
+[vite] http proxy error: /api/auth/register/
+Error: connect ECONNREFUSED 127.0.0.1:8000
+```
+
+Django and Vite were launched in separate sandboxed tasks, so each had an isolated localhost network namespace and Vite couldn't reach Django on `127.0.0.1:8000`.
+
+I'm stopping both sandboxed dev servers now to free ports `5173` and `8000`.
+
+
+### Assistant
+
+Both sandboxed dev servers are stopped and ports `5173` and `8000` are free.
+
+The best way to test the full stack (including **real PostgreSQL 16** + Django + Nginx `/api/` proxy — the exact flow the recruiter will run) is in your WSL terminal:
+
+```bash
+docker compose up --build
+```
+
+Then open **http://localhost:5173** and try creating an account, playing, and checking the Top-5 leaderboard! Let me know how it looks and feels (or if anything needs a tweak before we open PR #2).
+
+
+### User
+
+It works very well
+
+
+### Assistant
+
+Awesome — great to hear `docker compose up --build` (PostgreSQL 16 + Django + Nginx/React) works smoothly!
+
+I'll update the Layer 3 sign-off in [001-minesweeper-mvp-review.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-review.md), [001-minesweeper-mvp-pr.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-pr.md), and [TIME_LOG.md](file:///home/piotr/repos/minesweeper/docs/TIME_LOG.md), refresh the session transcript export, and commit the final verification update on `feat/minesweeper-mvp`.
 

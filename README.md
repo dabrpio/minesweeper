@@ -76,4 +76,4 @@ bash scripts/verify.sh --all
 
 ## Time Spent
 
-Total time spent: **~1 hour 35 minutes** (well within the 3-hour budget). See the phase-by-phase breakdown in [docs/TIME_LOG.md](docs/TIME_LOG.md).
+Total time spent: **~1 hour 45 minutes** (well within the 3-hour budget). See the phase-by-phase breakdown in [docs/TIME_LOG.md](docs/TIME_LOG.md).

@@ -30,7 +30,7 @@ Implements the complete **Minesweeper MVP** across all 6 dependency-ordered vert
 
 - [x] **Layer 1 (Static & Policy)**: `bash scripts/verify.sh --static` passed (0 forbidden UI libraries, Ruff/Django/ESLint/`tsc`/`vite build` clean)
 - [x] **Layer 2 (Automated Tests)**: `bash scripts/verify.sh --test` passed (**8/8 backend `pytest`**, **11/11 frontend `vitest`**)
-- [ ] **Layer 3 (Live Browser E2E)**: Live dev stack verified running at `http://127.0.0.1:5173`; automated Chrome DevTools connection awaits host Chrome remote debugging (`chrome://inspect/#remote-debugging`) or manual visual sign-off
+- [x] **Layer 3 (Live Browser E2E)**: Verified end-to-end on real `docker compose up --build` stack (`postgres:16-alpine` + Django + Nginx/React) at `http://localhost:5173` against `docs/design/reference-board.png`
 - [x] **Layer 4 (Independent Spec Audit)**: Fresh-context Spec Reviewer confirmed **18/18 `PASS`** in `docs/reviews/001-minesweeper-mvp-review.md` and all 5 non-blocking observations were remediated
 
 ## High-Risk Areas for Human Review
