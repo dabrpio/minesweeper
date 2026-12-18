@@ -1,0 +1,102 @@
+.loadingScreen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loadingText {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.appShell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brandIcon {
+  width: 22px;
+  height: 22px;
+}
+
+.brandName {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-header-bg);
+  letter-spacing: -0.01em;
+}
+
+.userControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.userBadge {
+  font-size: 0.9rem;
+  color: var(--color-text-secondary);
+}
+
+.userBadge strong {
+  color: var(--color-text-primary);
+}
+
+.logoutButton {
+  padding: 6px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  color: var(--color-text-primary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.logoutButton:hover:not(:disabled) {
+  background: #e9efe2;
+  border-color: var(--color-accent);
+}
+
+.workspace {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 28px;
+  padding: 28px 20px 40px;
+  flex-wrap: wrap;
+}
+
+.boardColumn {
+  display: flex;
+  justify-content: center;
+  max-width: 100%;
+}
+
+@media (max-width: 820px) {
+  .workspace {
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 12px 32px;
+  }
+}
