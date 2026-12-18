@@ -82,7 +82,7 @@ PY
 
 # 2. Backend Checks
 run_backend_static() {
-  log_section "Backend Static Checks (Ruff & Django)"
+  log_section "Backend Static Checks (Ruff, mypy & Django)"
   if [[ ! -d "backend" ]]; then
     echo "[SKIP] backend/ directory not present yet."
     return 0
@@ -90,17 +90,27 @@ run_backend_static() {
 
   local py_bin="python3"
   local ruff_bin="ruff"
+  local mypy_bin="mypy"
   if [[ -x "backend/.venv/bin/python" ]]; then
     py_bin="$ROOT_DIR/backend/.venv/bin/python"
   fi
   if [[ -x "backend/.venv/bin/ruff" ]]; then
     ruff_bin="$ROOT_DIR/backend/.venv/bin/ruff"
   fi
+  if [[ -x "backend/.venv/bin/mypy" ]]; then
+    mypy_bin="$ROOT_DIR/backend/.venv/bin/mypy"
+  fi
 
   if command -v "$ruff_bin" >/dev/null 2>&1 || [[ -x "$ruff_bin" ]]; then
     "$ruff_bin" check backend || record_failure "Backend ruff check failed"
   else
     echo "[SKIP] ruff not installed in backend/.venv or PATH."
+  fi
+
+  if command -v "$mypy_bin" >/dev/null 2>&1 || [[ -x "$mypy_bin" ]]; then
+    (cd backend && "$mypy_bin" config accounts scores) || record_failure "Backend mypy check failed"
+  else
+    echo "[SKIP] mypy not installed in backend/.venv or PATH."
   fi
 
   if [[ -f "backend/manage.py" ]]; then

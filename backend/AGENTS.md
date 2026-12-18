@@ -19,5 +19,6 @@ These rules apply to all work inside `backend/`.
 
 ## Testing & Quality
 
+- Enforce static typing with `mypy` (`django-stubs` + `djangorestframework-stubs` configured in `backend/pyproject.toml`).
 - Write `pytest` + `pytest-django` tests referencing `REQ-*` IDs in test names/docstrings (e.g., `test_req_auth_01_register_creates_user`).
-- Keep `ruff check backend`, `python manage.py check`, and `pytest -q` passing cleanly.
+- Keep `ruff check backend`, `mypy config accounts scores`, `python manage.py check`, and `pytest -q` passing cleanly.

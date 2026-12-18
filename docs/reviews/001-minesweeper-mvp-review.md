@@ -13,7 +13,7 @@
 
 | Layer | Command / Method | Result | Notes |
 | :--- | :--- | :--- | :--- |
-| Layer 1: Static & Policy | `bash scripts/verify.sh --static` | **PASS** | 0 forbidden UI libs (`frontend/package.json` + full `frontend/src/` import audit), Ruff 0 errors, Django `manage.py check` 0 issues, `tsc --noEmit` 0 errors, ESLint 0 errors, `vite build` PASS |
+| Layer 1: Static & Policy | `bash scripts/verify.sh --static` | **PASS** | 0 forbidden UI libs (`frontend/package.json` + full `frontend/src/` import audit), Ruff 0 errors, `mypy` (with `django-stubs` & `djangorestframework-stubs`) 0 issues in 19 files, Django `manage.py check` 0 issues, `tsc --noEmit` 0 errors, ESLint 0 errors, `vite build` PASS |
 | Layer 2: Automated Tests | `bash scripts/verify.sh --test` | **PASS** | Backend `pytest` **8 passed** (`accounts/tests.py`: 5 incl. HttpOnly + CSRF enforcement, `scores/tests.py`: 3); Frontend `vitest` **11 passed** (`engine.test.ts`: 7, `App.test.tsx`: 4 incl. live timer + New Game reset) |
 | Layer 3: Live Browser E2E | Live Docker Compose stack (`http://localhost:5173`) | **PASS** | Verified end-to-end on real `docker compose up --build` stack (`postgres:16-alpine` + Django + Nginx/React) by project owner (registration, gameplay, visual layout, leaderboard) |
 | Layer 4: Independent Audit | Fresh-context `research` subagent | **PASS** | All 18 `REQ-*` IDs verified; all 5 non-blocking hardening observations remediated and re-verified |

@@ -1,3 +1,4 @@
+from django.contrib.auth.models import User
 from rest_framework import permissions, status
 from rest_framework.request import Request
 from rest_framework.response import Response
@@ -16,6 +17,7 @@ class ScoreCreateView(APIView):
         if not serializer.is_valid():
             return Response({"errors": serializer.errors}, status=status.HTTP_400_BAD_REQUEST)
 
+        assert isinstance(request.user, User)
         score, is_personal_best = record_score(
             user=request.user,
             difficulty=serializer.validated_data["difficulty"],

@@ -1,7 +1,7 @@
 # Minesweeper AI Workflow Setup, Spec-Plan & MVP Implementation
 
-- **Exported at**: 2026-12-18 00:01 UTC
-- **Source entries parsed**: 406
+- **Exported at**: 2026-12-18 00:11 UTC
+- **Source entries parsed**: 471
 - **Sanitization**: Automated secret/token redaction applied
 
 ---
@@ -783,4 +783,115 @@ It works very well
 Awesome — great to hear `docker compose up --build` (PostgreSQL 16 + Django + Nginx/React) works smoothly!
 
 I'll update the Layer 3 sign-off in [001-minesweeper-mvp-review.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-review.md), [001-minesweeper-mvp-pr.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-pr.md), and [TIME_LOG.md](file:///home/piotr/repos/minesweeper/docs/TIME_LOG.md), refresh the session transcript export, and commit the final verification update on `feat/minesweeper-mvp`.
+
+
+### Assistant
+
+All 4 verification layers are now signed off (`18/18 REQ-* PASS`), the time log ([TIME_LOG.md](file:///home/piotr/repos/minesweeper/docs/TIME_LOG.md): ~105 / 180 min) and [README.md](file:///home/piotr/repos/minesweeper/README.md) are updated, and the full session transcript is refreshed at [2026-12-18-minesweeper-workflow-and-mvp.md](file:///home/piotr/repos/minesweeper/docs/sessions/2026-12-18-minesweeper-workflow-and-mvp.md) (`4d28793`).
+
+Ready for me to push `feat/minesweeper-mvp` and open **PR #2** via `gh` using [001-minesweeper-mvp-pr.md](file:///home/piotr/repos/minesweeper/docs/reviews/001-minesweeper-mvp-pr.md)?
+
+
+### User
+
+why there is uncommited config/_init_.py?
+
+
+### Assistant
+
+Let me check `git status` and `git diff` on `backend/config/__init__.py` right away.
+
+
+### Assistant
+
+It was just an empty trailing newline (`+`) added to the empty `backend/config/__init__.py` file (not staged in our earlier commits). I'll discard that stray newline now so the working tree is completely clean.
+
+
+### Assistant
+
+Working tree is now completely clean (`git status` empty).
+
+Ready for me to push `feat/minesweeper-mvp` and open **PR #2** via `gh` now?
+
+
+### User
+
+please open new PR
+
+
+### Assistant
+
+Pull Request #2 is live:
+https://github.com/dabrpio/minesweeper/pull/2
+
+GitHub Actions CI is now running all 3 verification jobs on PR #2 — including the **real `postgres:16-alpine` backend test run** (`8 pytest` tests), **frontend checks** (`11 vitest` tests, `tsc`, ESLint), and the **policy / forbidden UI-library audit**.
+
+### Final Submission Checklist (per [assignment.md](file:///home/piotr/repos/minesweeper/docs/assignment.md))
+- [x] **Working app** (accounts, 3 difficulties `5×5/3`, `10×10/16`, `15×15/45`, standard rules, per-board Top-5 fastest players, React without UI component libraries + Django + PostgreSQL)
+- [x] **README with run instructions & time spent** ([README.md](file:///home/piotr/repos/minesweeper/README.md) & [TIME_LOG.md](file:///home/piotr/repos/minesweeper/docs/TIME_LOG.md): ~1h 45m / 3h budget)
+- [x] **Exported AI agent session** ([2026-12-18-minesweeper-workflow-and-mvp.md](file:///home/piotr/repos/minesweeper/docs/sessions/2026-12-18-minesweeper-workflow-and-mvp.md))
+- [x] **AI working artifacts** (`AGENTS.md`, `backend/AGENTS.md`, `frontend/AGENTS.md`, `.agents/`, `docs/specs/`, `docs/adr/`, `docs/reviews/`, `docs/design/reference-board.png`)
+- [ ] **Final steps on GitHub**: Verify all 3 CI checks turn green on PR #2, review the flagged high-risk areas, merge PR #2 into `main`, and ensure the repo is public (or add `kamilkosinski` as a Collaborator if private).
+
+Let me know if CI flags anything or if you'd like any final polish!
+
+
+### User
+
+is everything finished?
+
+
+### Assistant
+
+Let me check the GitHub Actions CI status on PR #2 and local git state so I can confirm everything is truly green.
+
+
+### Assistant
+
+**Yes — the app is 100% finished and ready for submission!**
+
+Everything requested in [assignment.md](file:///home/piotr/repos/minesweeper/docs/assignment.md) is built, tested, verified across all 4 layers (`18/18 REQ-* PASS`), and confirmed working on `docker compose up --build`:
+- Username/password accounts (Django `HttpOnly` sessions + CSRF)
+- All 3 difficulties (`5×5 / 3`, `10×10 / 16`, `15×15 / 45`) & standard Minesweeper rules in a pure TypeScript domain engine
+- Top-5 fastest distinct players per difficulty in PostgreSQL (auto-refreshed via TanStack Query)
+- Custom React + CSS UI matching [reference-board.png](file:///home/piotr/repos/minesweeper/docs/design/reference-board.png) with **zero UI component libraries**
+- Full AI workflow artifacts (`.agents/`, `AGENTS.md`, scoped `backend/AGENTS.md` & `frontend/AGENTS.md`, spec, 3 ADRs, independent RTM review report, CI, `README.md`, `TIME_LOG.md`, and exported session transcript)
+
+The only remaining steps are on GitHub:
+1. Check that the CI checks are green on **PR #2** (https://github.com/dabrpio/minesweeper/pull/2) and **merge PR #2 into `main`** *(it already contains PR #1's spec commits too, so merging PR #2 lands everything cleanly on `main`)*.
+2. Confirm the repository is **public** (or add `kamilkosinski` as Collaborator if private) and submit the link!
+
+
+### User
+
+the branch has merge conficts. I pulled the main. Resolve conflicts and push it to PR branch
+
+
+### Assistant
+
+Let me check the current branch and merge `main` into `feat/minesweeper-mvp` to resolve the conflicts cleanly.
+
+
+### Assistant
+
+Merged `origin/main` into `feat/minesweeper-mvp`, resolved both conflicts ([TIME_LOG.md](file:///home/piotr/repos/minesweeper/docs/TIME_LOG.md) and [001-minesweeper-mvp.md](file:///home/piotr/repos/minesweeper/docs/specs/001-minesweeper-mvp.md) — keeping the completed Phase 2–4 progress and checked-off slices), verified `scripts/verify.sh --static`, and pushed commit `de28240` to `origin/feat/minesweeper-mvp`.
+
+PR #2 (https://github.com/dabrpio/minesweeper/pull/2) should now show **no merge conflicts** and be ready to merge as soon as the CI checks turn green!
+
+
+### User
+
+do we use mypy for type eforcing in python? recruiter asked about it. I think it would be good to use it
+
+
+### Assistant
+
+Great call — adding **`mypy` with `django-stubs` and `djangorestframework-stubs`** (and enforcing it in both `scripts/verify.sh` and GitHub Actions CI) is a strong quality signal for a Python/Django team.
+
+I'll add `mypy` + Django/DRF stubs to `backend/requirements-dev.txt` and `backend/pyproject.toml`, install them in `backend/.venv`, fix any type issues in `backend/`, and wire `mypy` into `scripts/verify.sh`, `.github/workflows/ci.yml`, and `backend/AGENTS.md`.
+
+
+### Assistant
+
+`mypy` ran with `django-stubs` and `djangorestframework-stubs` and caught 5 typing issues (`config/settings.py`, `config/urls.py`, `scores/services.py`, `scores/views.py`). Fixing all 5 now and wiring `mypy` into `scripts/verify.sh`, `.github/workflows/ci.yml`, and `backend/AGENTS.md`.
 

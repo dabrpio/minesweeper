@@ -68,6 +68,7 @@ jobs:
         if: steps.check.outputs.exists == 'true'
         run: |
           ruff check backend
+          (cd backend && mypy config accounts scores)
           (cd backend && python manage.py check)
           (cd backend && pytest -q)
 
